@@ -1,209 +1,31 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Faizal Azmi Nurwardani — Portofolio</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    html { scroll-behavior: smooth; }
-    .drawer-transition { transition: transform 0.25s ease-in-out; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portofolio Faizal Azmi Nurwardani — instrumentasi, kontrol proses, dan sistem kelistrikan industri.">
+<title>Faizal Azmi Nurwardani — Portofolio</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
-<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+<body>
+<header>
+  <button class="icon" id="menuBtn" aria-label="Menu">☰</button>
+  <a class="brand" href="#home">Faizal Azmi Nurwardani</a>
+  <div class="langs" id="langs">
+    <button data-l="0">ID</button><button data-l="1">EN</button><button data-l="2">中文</button>
+  </div>
+  <button class="icon" id="themeBtn" aria-label="Mode terang/gelap">◐</button>
+</header>
+<div id="overlay"></div>
+<aside id="side"></aside>
+<main id="app"></main>
+<footer id="foot"></footer>
 
-  <!-- Header dengan Tombol Garis Tiga di Kiri -->
-  <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center gap-4">
-    <button id="menuBtn" aria-label="Buka Menu" class="p-2 rounded-lg hover:bg-slate-800 text-slate-200 focus:outline-none">
-      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
-    <span class="font-semibold tracking-wide text-slate-200">Faizal Azmi Nurwardani</span>
-  </header>
-
-  <!-- Overlay Gelap saat Drawer Terbuka -->
-  <div id="overlay" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
-
-  <!-- Sidebar / Drawer Menu Kiri -->
-  <aside id="sidebar" class="fixed top-0 left-0 h-full w-72 bg-slate-900 border-r border-slate-800 z-50 transform -translate-x-full drawer-transition overflow-y-auto p-5">
-    <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-      <span class="text-sm font-bold uppercase tracking-wider text-sky-400">Navigasi</span>
-      <button id="closeBtn" aria-label="Tutup Menu" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <nav class="mt-5 space-y-5 text-sm">
-      <!-- Home -->
-      <div>
-        <button onclick="showSection('home')" class="w-full text-left font-semibold text-slate-100 hover:text-sky-400 py-1.5 px-2 rounded hover:bg-slate-800/70">
-          Home
-        </button>
-      </div>
-
-      <!-- Universitas Gadjah Mada -->
-      <div>
-        <button onclick="toggleSubmenu('ugmSub')" class="w-full flex items-center justify-between font-semibold text-slate-100 hover:text-sky-400 py-1.5 px-2 rounded hover:bg-slate-800/70">
-          <span>Universitas Gadjah Mada</span>
-          <span id="ugmArrow" class="text-xs text-slate-400">▼</span>
-        </button>
-        <ul id="ugmSub" class="mt-1 ml-3 pl-3 border-l border-slate-700 space-y-1.5 text-slate-300">
-          <li><button onclick="showSection('ugm-awal')" class="w-full text-left py-1 hover:text-sky-400">Awal Kuliah</button></li>
-          <li><button onclick="showSection('ugm-perkuliahan')" class="w-full text-left py-1 hover:text-sky-400">Perkuliahan</button></li>
-          <li><button onclick="showSection('ugm-magang')" class="w-full text-left py-1 hover:text-sky-400">Magang</button></li>
-          <li><button onclick="showSection('ugm-kkn')" class="w-full text-left py-1 hover:text-sky-400">KKN</button></li>
-          <li><button onclick="showSection('ugm-wisuda')" class="w-full text-left py-1 hover:text-sky-400">Wisuda</button></li>
-        </ul>
-      </div>
-
-      <!-- Borneo Alumindo Prima -->
-      <div>
-        <button onclick="toggleSubmenu('bapSub')" class="w-full flex items-center justify-between font-semibold text-slate-100 hover:text-sky-400 py-1.5 px-2 rounded hover:bg-slate-800/70">
-          <span>Borneo Alumindo Prima</span>
-          <span id="bapArrow" class="text-xs text-slate-400">▼</span>
-        </button>
-        <ul id="bapSub" class="mt-1 ml-3 pl-3 border-l border-slate-700 space-y-1.5 text-slate-300">
-          <li><button onclick="showSection('bap-instrument')" class="w-full text-left py-1 hover:text-sky-400">Instrument</button></li>
-          <li><button onclick="showSection('bap-pltu')" class="w-full text-left py-1 hover:text-sky-400">PLTU (电厂)</button></li>
-          <li><button onclick="showSection('bap-gasification')" class="w-full text-left py-1 hover:text-sky-400">Coal Gasification (煤气站)</button></li>
-        </ul>
-      </div>
-
-      <!-- Bahasa -->
-      <div>
-        <button onclick="toggleSubmenu('langSub')" class="w-full flex items-center justify-between font-semibold text-slate-100 hover:text-sky-400 py-1.5 px-2 rounded hover:bg-slate-800/70">
-          <span>Bahasa</span>
-          <span id="langArrow" class="text-xs text-slate-400">▼</span>
-        </button>
-        <ul id="langSub" class="mt-1 ml-3 pl-3 border-l border-slate-700 space-y-1.5 text-slate-300">
-          <li><button onclick="showSection('lang-en')" class="w-full text-left py-1 hover:text-sky-400">Inggris</button></li>
-          <li><button onclick="showSection('lang-zh')" class="w-full text-left py-1 hover:text-sky-400">Mandarin</button></li>
-        </ul>
-      </div>
-    </nav>
-  </aside>
-
-  <!-- Konten Utama -->
-  <main class="max-w-3xl mx-auto px-6 py-16">
-
-    <!-- Halaman Utama: Fokus Pengenalan Nama & Profil -->
-    <section id="home" class="content-section space-y-6">
-      <div class="inline-block px-3 py-1 text-xs font-medium rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20">
-        Profil Pribadi & Portofolio
-      </div>
-      <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-white">
-        Faizal Azmi Nurwardani
-      </h1>
-      <p class="text-lg text-slate-300 leading-relaxed">
-        Lulusan Sarjana Terapan (D4) Teknologi Rekayasa Elektro, Universitas Gadjah Mada. Berfokus pada sistem kelistrikan industri, instrumentasi proses, pembangkitan, dan visualisasi data teknis.
-      </p>
-      <div class="pt-4 border-t border-slate-800 text-sm text-slate-400">
-        Gunakan tombol garis tiga (☰) di pojok kiri atas untuk menelusuri riwayat akademik, pengalaman industri, dan kemampuan bahasa.
-      </div>
-    </section>
-
-    <!-- Sub-halaman UGM -->
-    <section id="ugm-awal" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Universitas Gadjah Mada</p>
-      <h2 class="text-3xl font-bold text-white">Awal Kuliah</h2>
-      <p class="text-slate-300 leading-relaxed">Catatan awal perjalanan menempuh pendidikan D4 Teknologi Rekayasa Elektro di Universitas Gadjah Mada—pengenalan dasar kelistrikan, praktikum rangkaian, dan adaptasi lingkungan kampus.</p>
-    </section>
-
-    <section id="ugm-perkuliahan" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Universitas Gadjah Mada</p>
-      <h2 class="text-3xl font-bold text-white">Perkuliahan</h2>
-      <p class="text-slate-300 leading-relaxed">Rangkuman mata kuliah inti, proyek laboratorium mikrokontroler, desain gambar teknik, sistem tenaga listrik, serta peran sebagai asisten praktikum.</p>
-    </section>
-
-    <section id="ugm-magang" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Universitas Gadjah Mada</p>
-      <h2 class="text-3xl font-bold text-white">Magang</h2>
-      <p class="text-slate-300 leading-relaxed">Pengalaman praktik lapangan di bidang audit energi dan pemeliharaan sistem kelistrikan pembangkit panas bumi.</p>
-    </section>
-
-    <section id="ugm-kkn" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Universitas Gadjah Mada</p>
-      <h2 class="text-3xl font-bold text-white">KKN</h2>
-      <p class="text-slate-300 leading-relaxed">Pengabdian masyarakat multidisiplin melalui program Kuliah Kerja Nyata (KKN-PPM UGM) dan koordinasi program kerja lapangan.</p>
-    </section>
-
-    <section id="ugm-wisuda" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Universitas Gadjah Mada</p>
-      <h2 class="text-3xl font-bold text-white">Wisuda</h2>
-      <p class="text-slate-300 leading-relaxed">Penyelesaian tugas akhir serta kelulusan resmi dari Program Studi Teknologi Rekayasa Elektro, Universitas Gadjah Mada.</p>
-    </section>
-
-    <!-- Sub-halaman Borneo Alumindo Prima -->
-    <section id="bap-instrument" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">PT Borneo Alumindo Prima</p>
-      <h2 class="text-3xl font-bold text-white">Instrument</h2>
-      <p class="text-slate-300 leading-relaxed">Pemeliharaan, kalibrasi, dan *troubleshooting* instrumen lapangan seperti transmitter tekanan/level/aliran, control valve positioner, sensor suhu (RTD/thermocouple), dan sistem analisis gas.</p>
-    </section>
-
-    <section id="bap-pltu" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">PT Borneo Alumindo Prima</p>
-      <h2 class="text-3xl font-bold text-white">PLTU (电厂)</h2>
-      <p class="text-slate-300 leading-relaxed">Dukungan instrumentasi dan kontrol pada unit Pembangkit Listrik Tenaga Uap (PLTU) untuk menjaga keandalan sistem pembangkitan dan pemantauan emisi.</p>
-    </section>
-
-    <section id="bap-gasification" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">PT Borneo Alumindo Prima</p>
-      <h2 class="text-3xl font-bold text-white">Coal Gasification (煤气站)</h2>
-      <p class="text-slate-300 leading-relaxed">Pengelolaan sistem instrumentasi proses, keselamatan gas, dan *turnaround/overhaul* pada unit Coal Gasification Plant.</p>
-    </section>
-
-    <!-- Sub-halaman Bahasa -->
-    <section id="lang-en" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Bahasa</p>
-      <h2 class="text-3xl font-bold text-white">Bahasa Inggris</h2>
-      <p class="text-slate-300 leading-relaxed">Kemampuan membaca dokumentasi teknis, manual perangkat instrumentasi, standar rekayasa, dan komunikasi profesional dalam bahasa Inggris.</p>
-    </section>
-
-    <section id="lang-zh" class="content-section hidden space-y-4">
-      <p class="text-xs uppercase tracking-wider text-sky-400">Bahasa</p>
-      <h2 class="text-3xl font-bold text-white">Bahasa Mandarin (中文)</h2>
-      <p class="text-slate-300 leading-relaxed">Komunikasi percakapan dan istilah teknis kelistrikan serta instrumentasi industri (电仪) dalam lingkungan kerja operasional sehari-hari.</p>
-    </section>
-
-  </main>
-
-  <script>
-    const menuBtn = document.getElementById('menuBtn');
-    const closeBtn = document.getElementById('closeBtn');
-    const sidebar = document.getElementById('sidebar');
-    const overlay = document.getElementById('overlay');
-
-    function openMenu() {
-      sidebar.classList.remove('-translate-x-full');
-      overlay.classList.remove('hidden');
-    }
-
-    function closeMenu() {
-      sidebar.classList.add('-translate-x-full');
-      overlay.classList.add('hidden');
-    }
-
-    menuBtn.addEventListener('click', openMenu);
-    closeBtn.addEventListener('click', closeMenu);
-    overlay.addEventListener('click', closeMenu);
-
-    function toggleSubmenu(id) {
-      const el = document.getElementById(id);
-      el.classList.toggle('hidden');
-    }
-
-    function showSection(sectionId) {
-      document.querySelectorAll('.content-section').forEach(sec => {
-        sec.classList.add('hidden');
-      });
-      const target = document.getElementById(sectionId);
-      if (target) target.classList.remove('hidden');
-      closeMenu();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  </script>
+<script src="js/core.js"></script>
+<script src="js/pid.js"></script>
+<script src="js/pages-home-ugm.js"></script>
+<script src="js/pages-bap.js"></script>
+<script src="data/terms.js"></script>
+<script src="js/pages-lang.js"></script>
 </body>
 </html>
