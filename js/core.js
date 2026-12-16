@@ -42,7 +42,7 @@ function chart(id,series,min,max){
     x.fillText(Math.round(max-(max-min)*i/4),6,y+4);
   }
   series.forEach(([data,color])=>{
-    x.beginPath(); x.strokeStyle = color; x.lineWidth = 2.5;
+    x.beginPath(); x.strokeStyle = (document.documentElement.dataset.theme==='dark'&&color==='#1473d1')?'#5cb0ff':color; x.lineWidth = 2.5;
     data.forEach((v,i)=>{
       const px = 34+(w-42)*i/149, py = 10+(h-20)*(1-(Math.min(max,Math.max(min,v))-min)/(max-min));
       i ? x.lineTo(px,py) : x.moveTo(px,py);
@@ -59,7 +59,7 @@ const subCards = (key,icons,texts) => `<div class="grid">${MENU.find(m=>m[0]===k
   `<a class="card" href="#${id}"><div class="big">${icons[i]}</div><h3>${A(n)}</h3><p class="mute">${A(texts[i])}</p></a>`).join('')}</div>`;
 const flowUI = steps => `<div class="card"><div class="flow">${steps.map((s,i)=>`${i?'<span>→</span>':''}<button class="btn" data-step="${i}">${A(s[0])}</button>`).join('')}</div><div class="note" id="info" aria-live="polite"></div></div>`;
 function flowInit(steps){const show=i=>{$('#info').textContent=A(steps[i][1]);$$('[data-step]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.step===i))};$$('[data-step]').forEach(b=>b.onclick=()=>show(+b.dataset.step));show(0);}
-const simNote = () => `<p class="mute" style="margin-top:10px">ℹ️ ${L('Simulasi ilustratif untuk edukasi, bukan data operasi pabrik.','Illustrative educational simulation, not plant operating data.','仅为教学示意仿真，并非工厂实际运行数据。')}</p>`;
+const simNote = () => `<p class="mint" style="margin-top:12px;font-size:14px;font-weight:600">ℹ️ ${L('Simulasi ilustratif untuk edukasi, bukan data operasi pabrik.','Illustrative educational simulation, not plant operating data.','仅为教学示意仿真，并非工厂实际运行数据。')}</p>`;
 
 /* ---------- Router ---------- */
 const PAGES = {};

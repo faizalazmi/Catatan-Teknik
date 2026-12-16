@@ -1,14 +1,15 @@
 PAGES.home = {
  html:()=> hero(L('Profil Pribadi & Portofolio','Personal Profile & Portfolio','个人简介与作品集'),
-  'Faizal Azmi Nurwardani',
+  'Faizal Azmi <span class="hl">Nurwardani</span>',
   L('Lulusan Sarjana Terapan (D4) Teknologi Rekayasa Elektro, Universitas Gadjah Mada. Berfokus pada sistem kelistrikan industri, instrumentasi proses, pembangkitan, dan visualisasi data teknis.',
     'Applied Bachelor (D4) graduate in Electrical Engineering Technology, Universitas Gadjah Mada. Focused on industrial electrical systems, process instrumentation, power generation and technical data visualisation.',
     '加查马达大学电气工程技术应用学士（D4）毕业生。专注于工业电气系统、过程仪表、发电及技术数据可视化。'),
-  `<div class="row"><button class="btn" id="goSim">▶ ${L('Coba simulasi','Try the simulator','体验仿真')}</button><a class="btn" href="#bap">${L('Pengalaman industri','Industry experience','工业经验')} →</a></div>`)
+  `<div class="row"><button class="btn main" id="goSim">▶ ${L('Coba simulasi','Try the simulator','体验仿真')}</button><a class="btn" href="#bap">${L('Pengalaman industri','Industry experience','工业经验')} →</a></div>`)
  + `<h2>${L('Jelajahi','Explore','探索')}</h2><div class="grid">
  <a class="card" href="#ugm"><div class="big">🎓</div><h3>${L('Pendidikan','Education','教育经历')}</h3><p class="mute">Universitas Gadjah Mada</p></a>
  <a class="card" href="#bap"><div class="big">🏭</div><h3>${L('Pengalaman Industri','Industry Experience','工业经验')}</h3><p class="mute">PT Borneo Alumindo Prima</p></a>
  <a class="card" href="#bahasa"><div class="big">🌏</div><h3>${L('Bahasa','Languages','语言能力')}</h3><p class="mute">Indonesia · English · 中文</p></a></div>`
+ + `<div class="statement"><small>${L('Prinsip kerja','Working principle','工作理念')}</small>${L('Instrumen yang akurat, <em>kontrol yang stabil</em>, sistem yang aman.','Accurate instruments, <em>stable control</em>, safe systems.','仪表精准，<em>控制稳定</em>，系统安全。')}</div>`
  + pidUI()
  + `<h2>💬 ${L('Tanya tentang saya','Ask about me','问问我')}</h2><div class="card"><div class="chat" id="chat" aria-live="polite"><div>${L('Halo! Pilih pertanyaan di bawah.','Hello! Pick a question below.','你好！请选择下面的问题。')}</div></div><div class="row" id="asks"></div></div>`,
  init(){

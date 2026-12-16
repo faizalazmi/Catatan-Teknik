@@ -18,7 +18,7 @@ PAGES['bap-instrument'] = {
  <h2>🌡️ Pt100</h2><div class="card">${slider('temp',L('Suhu (°C)','Temperature (°C)','温度 (°C)'),0,600,5,100)}<div class="row"><div class="kpi">${L('Resistansi','Resistance','电阻')} (Ω)<b id="ohm"></b></div></div><p class="mute">IEC 60751, 0–600 °C</p></div>`,
  init(){
   const calc=()=>{const ma=4+16*ins.pct/100;$('#ma').textContent=ma.toFixed(2);$('#pvb').textContent=(ins.lo+(ins.hi-ins.lo)*ins.pct/100).toFixed(2);$('#volt').textContent=(ma/4).toFixed(2)+' V';
-   chart('cIns',[[Array.from({length:150},(_,i)=>4+16*i/149),'#0a84ff'],[Array(150).fill(ma),'#f59e0b']],0,24)};
+   chart('cIns',[[Array.from({length:150},(_,i)=>4+16*i/149),'#1473d1'],[Array(150).fill(ma),'#f0952b']],0,24)};
   bind('pct',ins,'pct');$('#pct').addEventListener('input',calc);
   ['lo','hi'].forEach(k=>$('#'+k).oninput=e=>{ins[k]=+e.target.value;calc()});
   const t={v:100},rtd=()=>$('#ohm').textContent=(100*(1+3.9083e-3*t.v-5.775e-7*t.v*t.v)).toFixed(2);
@@ -36,8 +36,8 @@ PAGES['bap-pltu']={
  html:()=>bapHero(L('PLTU','Coal-Fired Power Plant','电厂'),L('Dukungan instrumentasi dan kontrol untuk keandalan sistem pembangkitan dan pemantauan emisi.','Instrumentation and control support for generation reliability and emissions monitoring.','为发电系统可靠运行和排放监测提供仪控支持。'))+bapNav()
  +`<h2>🔄 ${L('Siklus uap (klik komponen)','Steam cycle (click a component)','蒸汽循环（点击设备）')}</h2>`+flowUI(BOILER)
  +`<h2>📈 ${L('Tren beban unit','Unit load trend','机组负荷趋势')}</h2><div class="card">${slider('load',L('Target beban (%)','Load target (%)','负荷设定 (%)'),30,100,1,plant.load)}<canvas id="cPl"></canvas>
- <div class="legend"><span><i style="background:#0a84ff"></i>${L('Beban %','Load %','负荷 %')}</span><span><i style="background:#f59e0b"></i>${L('Tekanan uap %','Steam pressure %','蒸汽压力 %')}</span></div>${simNote()}</div>`,
- init(){flowInit(BOILER);bind('load',plant,'load');loop(()=>{plant.t++;plant.p+=(plant.load-plant.p)*.04;push(plant.h[0],plant.p+Math.sin(plant.t/5));push(plant.h[1],80+(plant.load-plant.p)*-.4+Math.sin(plant.t/9)*1.5);chart('cPl',[[plant.h[0],'#0a84ff'],[plant.h[1],'#f59e0b']],0,110)},150);}};
+ <div class="legend"><span><i style="background:#1473d1"></i>${L('Beban %','Load %','负荷 %')}</span><span><i style="background:#f0952b"></i>${L('Tekanan uap %','Steam pressure %','蒸汽压力 %')}</span></div>${simNote()}</div>`,
+ init(){flowInit(BOILER);bind('load',plant,'load');loop(()=>{plant.t++;plant.p+=(plant.load-plant.p)*.04;push(plant.h[0],plant.p+Math.sin(plant.t/5));push(plant.h[1],80+(plant.load-plant.p)*-.4+Math.sin(plant.t/9)*1.5);chart('cPl',[[plant.h[0],'#1473d1'],[plant.h[1],'#f0952b']],0,110)},150);}};
 
 const GASF=[
  [['Pengumpanan','Coal Feed','加煤'],['Batu bara disiapkan dan diumpankan ke gasifier. Dipantau: level bunker.','Coal is prepared and fed to the gasifier. Monitored: bunker level.','备煤并送入气化炉。监测：煤仓料位。']],
@@ -50,4 +50,4 @@ PAGES['bap-gas']={
  +`<h2>🔥 ${L('Alur proses (klik tahap)','Process flow (click a stage)','工艺流程（点击环节）')}</h2>`+flowUI(GASF)
  +`<h2>🚨 ${L('Simulasi detektor CO','CO detector simulation','CO 报警仿真')}</h2><div class="card"><div class="row"><div class="kpi">CO (ppm)<b id="ppm"></b></div><button class="btn main" id="leak"></button></div><canvas id="cGas"></canvas><div class="note" id="st" aria-live="polite"></div><p class="mute">${L('Ambang alarm simulasi: 24 ppm. Setpoint nyata mengikuti standar dan prosedur site.','Simulated alarm limit: 24 ppm. Real setpoints follow site standards and procedures.','仿真报警值：24 ppm。实际设定值以现场标准和规程为准。')}</p>${simNote()}</div>`,
  init(){flowInit(GASF);const label=()=>$('#leak').textContent=gas.leak?L('Isolasi kebocoran','Isolate leak','隔离泄漏点'):L('Simulasikan kebocoran','Simulate a leak','模拟泄漏');$('#leak').onclick=()=>{gas.leak=!gas.leak;label()};label();
-  loop(()=>{gas.co+=((gas.leak?80:8)-gas.co)*.04;const v=gas.co+Math.random()*2-1;push(gas.h,v);$('#ppm').textContent=v.toFixed(0);const bad=v>=24,s=$('#st'),t=bad?L('⚠️ ALARM: CO tinggi. Evakuasi dan ikuti prosedur.','⚠️ ALARM: high CO. Evacuate and follow procedure.','⚠️ 报警：CO 超标，请撤离并按规程处理。'):L('✅ Kondisi normal','✅ Normal','✅ 正常');if(s.textContent!==t)s.textContent=t;s.classList.toggle('alarm',bad);chart('cGas',[[Array(150).fill(24),'#e5484d'],[gas.h,'#0a84ff']],0,100)},150);}};
+  loop(()=>{gas.co+=((gas.leak?80:8)-gas.co)*.04;const v=gas.co+Math.random()*2-1;push(gas.h,v);$('#ppm').textContent=v.toFixed(0);const bad=v>=24,s=$('#st'),t=bad?L('⚠️ ALARM: CO tinggi. Evakuasi dan ikuti prosedur.','⚠️ ALARM: high CO. Evacuate and follow procedure.','⚠️ 报警：CO 超标，请撤离并按规程处理。'):L('✅ Kondisi normal','✅ Normal','✅ 正常');if(s.textContent!==t)s.textContent=t;s.classList.toggle('alarm',bad);chart('cGas',[[Array(150).fill(24),'#e8401f'],[gas.h,'#1473d1']],0,100)},150);}};
